@@ -690,14 +690,14 @@ files = [
 
 [[package]]
 name = "oldaplib"
-version = "1.2.3"
+version = "1.2.6"
 description = "Open Media Access Server Library (Linked Open Data middleware/RESTApi)"
 optional = false
 python-versions = "<4.0,>=3.12"
 groups = ["main"]
 files = [
-    {file = "oldaplib-1.2.3-py3-none-any.whl", hash = "sha256:bbff122a85e92024acd81a21a0ad857885a2ed6cf23c3172a1a7d7af7eb40f82"},
-    {file = "oldaplib-1.2.3.tar.gz", hash = "sha256:383e0fa8452c1f769bb9407956af4df4320407cc8957b211a8eb95c526cf8f2b"},
+    {file = "oldaplib-1.2.6-py3-none-any.whl", hash = "sha256:80aa4dea69fa3a5a971378fa6e6711cfcf866ed8fa67ca8822065f72a0556554"},
+    {file = "oldaplib-1.2.6.tar.gz", hash = "sha256:01953e344eb437acffb7e637e46f68775e112f9ebec470fa851dac638de78893"},
 ]
 
 [package.dependencies]
@@ -706,13 +706,13 @@ cloudpickle = ">=3.1.1,<4.0.0"
 convertdate = "2.4.1"
 isodate = ">=0.7.2,<0.8.0"
 jsonschema = ">=4.25,<5.0"
-pyjwt = ">=2.8.0,<3.0.0"
+pyjwt = ">=2.15.1,<3.0.0"
 pyshacl = "0.31.0"
 pystrict = ">=1.3,<2.0"
 pyyaml = ">=6.0.2,<7.0.0"
 rdflib = ">=7.0.0,<8.0.0"
-redis = "7.4.0"
-requests = ">=2.32.5,<3.0.0"
+redis = ">=7.4.1,<9.0.0"
+requests = ">=2.34.2,<3.0.0"
 rfc8785 = ">=0.1.4,<0.2"
 shapely = ">=2.1.2,<3.0.0"
 validators = ">=0.35.0,<0.36.0"
@@ -1212,21 +1212,21 @@ rdf4j = ["httpx (>=0.28.1,<0.29.0)"]
 
 [[package]]
 name = "redis"
-version = "7.4.0"
+version = "8.2.0"
 description = "Python client for Redis database and key-value store"
 optional = false
-python-versions = ">=3.10"
+python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "redis-7.4.0-py3-none-any.whl", hash = "sha256:a9c74a5c893a5ef8455a5adb793a31bb70feb821c86eccb62eebef5a19c429ec"},
-    {file = "redis-7.4.0.tar.gz", hash = "sha256:64a6ea7bf567ad43c964d2c30d82853f8df927c5c9017766c55a1d1ed95d18ad"},
+    {file = "redis-8.2.0-py3-none-any.whl", hash = "sha256:4ff649f10fae5e7e97798fb2a84e84a0a66e98310d75cad2b5a572ce0f9f15a7"},
+    {file = "redis-8.2.0.tar.gz", hash = "sha256:58b1493d83ba8f0e3ffe6bd781194ca5c01c91267ae03d29c1087b0b3c7d79c9"},
 ]
 
 [package.extras]
 circuit-breaker = ["pybreaker (>=1.4.0)"]
 hiredis = ["hiredis (>=3.2.0)"]
-jwt = ["pyjwt (>=2.9.0)"]
-ocsp = ["cryptography (>=36.0.1)", "pyopenssl (>=20.0.1)", "requests (>=2.31.0)"]
+jwt = ["pyjwt (>=2.15.1)"]
+ocsp = ["cryptography (>=41.0.0)", "pyopenssl (>=23.2.0)", "requests (>=2.31.0)"]
 otel = ["opentelemetry-api (>=1.39.1)", "opentelemetry-exporter-otlp-proto-http (>=1.39.1)", "opentelemetry-sdk (>=1.39.1)"]
 xxhash = ["xxhash (>=3.6.0,<3.7.0)"]
 
@@ -1748,4 +1748,4 @@ ruamel = ["ruamel.yaml"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.12,<4.0"
-content-hash = "8a4a408f1dae5d5bde984abf28e4e39805197c0ead922ebb3751f6c9ed9d7b36"
+content-hash = "84167312370dda5615f1f6d2ed6244314c96fd12bcc3db77aac89455c0e51256"

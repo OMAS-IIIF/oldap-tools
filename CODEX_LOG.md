@@ -1,3 +1,9 @@
+### Update 2026-11-27 14:15
+- Decisions: Release tools 1.2.4 with oldaplib 1.2.6 for compatibility with the staging inventory and transaction fixes.
+- Implementation: Updated package, runtime and bumpversion metadata, the dependency minimum and Poetry lock. Redis resolves to 8.2.0.
+- Open: Git release and local AMD64/ARM64 image verification.
+- Risks/Assumptions: Reconciliation of a confirmed abort requires the matching Jena service.
+
 ### Update 2026-11-20 00:21
 - Decisions: Published coordinated oldaplib/tools 1.2.3 and API 1.2.4; deployed accepted API/identity to production only. No migration or home update.
 - Implementation: Git source/tags pushed; PyPI hashes verified; AMD64/ARM64 images published by immutable digest. Recorded release/deployment evidence in docs/release-1.2.3-results.json.
