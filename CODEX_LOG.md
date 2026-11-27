@@ -1,3 +1,9 @@
+### Update 2026-11-27 14:19
+- Decisions: Complete the tools 1.2.4 Git release and local AMD64/ARM64 builds.
+- Implementation: Verified 209 tests and seven subtests, installed wheel, both image versions, dependency consistency and CLI data validation. Image IDs and provenance are recorded in docs/release-1.2.4-results.json.
+- Open: Package and container registry publication are separate release actions.
+- Risks/Assumptions: Functional checks used isolated test storage and offline example data.
+
 ### Update 2026-11-27 14:15
 - Decisions: Release tools 1.2.4 with oldaplib 1.2.6 for compatibility with the staging inventory and transaction fixes.
 - Implementation: Updated package, runtime and bumpversion metadata, the dependency minimum and Poetry lock. Redis resolves to 8.2.0.

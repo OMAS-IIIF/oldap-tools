@@ -1,0 +1,24 @@
+{
+  "verified_at": "2026-11-27T14:19:11.169686+01:00",
+  "version": "1.2.4",
+  "library_version": "1.2.6",
+  "source_commit": "63a8d6f5eb022ca6b10f693f956d66552b6f8f0b",
+  "tag": "v1.2.4",
+  "bundle": "/Users/rosenth/Library/Application Support/OLDAP/releases/20261127-tools-1.2.4-final",
+  "images": {
+    "amd64": {
+      "id": "sha256:ef5bcf3363231c0aa8b5d7b718d723cc0bac762cbdb5c16781eaaf43720ef3ca",
+      "reference": "lrosenth/oldap-tools:v1.2.4-amd64"
+    },
+    "arm64": {
+      "id": "sha256:d48841fee909793a8e6e0643fdb5d2d500aa959094f278556d389853d8b78b49",
+      "reference": "lrosenth/oldap-tools:v1.2.4-arm64"
+    }
+  },
+  "verification": {
+    "tests": "209 passed, 7 subtests passed, including disposable Jena roundtrips",
+    "packages": "Wheel and sdist built; installed wheel CLI, dependency check and runtime version passed",
+    "docker": "Both image IDs, runtime versions, CLI help, offline batch validation and installed lock versions verified."
+  },
+  "scope": "Git release and local Docker images"
+}
