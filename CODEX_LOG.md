@@ -1,3 +1,9 @@
+### Update 2026-12-02 17:18
+- Decisions: Require oldaplib 1.2.8 for project-scoped model permissions in the direct-library import path.
+- Implementation: Bumped tools to 1.2.5 and refreshed the Poetry lock. Third-party package entries are identical. HTTP imports rely on the library installed by the server.
+- Open: Publish and verify the package and versioned multiarchitecture image.
+- Risks/Assumptions: Source acceptance passed 201 tests and seven subtests with disposable RDFLib and Jena fixtures and offline transport.
+
 ### Update 2026-11-27 14:19
 - Decisions: Complete the tools 1.2.4 Git release and local AMD64/ARM64 builds.
 - Implementation: Verified 209 tests and seven subtests, installed wheel, both image versions, dependency consistency and CLI data validation. Image IDs and provenance are recorded in docs/release-1.2.4-results.json.

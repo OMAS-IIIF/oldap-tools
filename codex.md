@@ -1,6 +1,6 @@
 # oldap-tools Project Context
 
-- Tools 1.2.4 requires oldaplib >=1.2.6,<2.0.0 and locks Redis 8.2.0. Use Jena 1.2.6 for transaction outcome reconciliation.
+- Tools 1.2.5 requires oldaplib >=1.2.8,<2.0.0 for project-scoped model writes. HTTP imports also require the corresponding API/server fix. The lock retains Redis 8.2.0.
 
 - Coordinated superproperty release published (2026-11-19): library 1.2.2 and tools 1.2.2 on PyPI; API 1.2.3/tools 1.2.2 AMD64+ARM64 images verified. Python subPropertyOf reads are sets; matching consumers required. 125 installed regressions per architecture and packaged Jena acceptance pass. No deployment or latest changes. Evidence: docs/release-1.2.2.md and receipt.
 
