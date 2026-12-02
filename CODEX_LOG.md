@@ -1,3 +1,9 @@
+### Update 2026-12-02 17:21
+- Decisions: Publish versioned tools package and images for oldaplib 1.2.8.
+- Implementation: Published Git tag v1.2.5, both PyPI artifacts and verified AMD64/ARM64 images. See docs/release-1.2.5-results.json.
+- Open: Environment activation is tracked in oldap-setup.
+- Risks/Assumptions: Release acceptance used disposable fixtures. Named data imports were not executed.
+
 ### Update 2026-12-02 17:18
 - Decisions: Require oldaplib 1.2.8 for project-scoped model permissions in the direct-library import path.
 - Implementation: Bumped tools to 1.2.5 and refreshed the Poetry lock. Third-party package entries are identical. HTTP imports rely on the library installed by the server.

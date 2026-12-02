@@ -1,0 +1,19 @@
+{
+  "version": "1.2.5",
+  "oldaplib": "1.2.8",
+  "source_commit": "7c20f869206c2232021f2c8c0ad5d78045122b1b",
+  "pypi_sha256": {
+    "oldap_tools-1.2.5-py3-none-any.whl": "1f3f56615b5909b410d8dd2062203da224f1b910c47ce93e405731ecdefad24f",
+    "oldap_tools-1.2.5.tar.gz": "bc3b9153a3f02cbebe3b835a93d928436376e23ccf22764ef778351fc443a900"
+  },
+  "image": "lrosenth/oldap-tools:v1.2.5@sha256:85495a48347efba6b1e4f432d036bdd831f716fd864ba61455ad0505ee7a8dc3",
+  "linux_manifests": {
+    "amd64": "sha256:052a1643477e47a9269485903b45bab7e5ad093c047433ca1c7c141e2ef0ed51",
+    "arm64": "sha256:b95f25716fc395e5dc07358c3036009f945db73a6001d36863e2d5edbc3332e7"
+  },
+  "verification": {
+    "source": "201 tests and seven subtests passed with offline transport and disposable Jena/RDFLib fixtures.",
+    "pypi": "Both distribution hashes matched the public registry. CLI help passed with the installed release wheel and oldaplib 1.2.8.",
+    "image": "Both architectures passed version, CLI, pip check and image user checks. The package inventories, build context and final image filesystems excluded Update.rtf."
+  }
+}
