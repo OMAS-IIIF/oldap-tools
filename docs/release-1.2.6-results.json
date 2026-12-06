@@ -1,0 +1,56 @@
+{
+  "verified_at": "2026-12-07T00:48:57.112557+01:00",
+  "version": "1.2.6",
+  "oldaplib": "1.2.9",
+  "source_commit": "a3b49c5dd293f6ec477e1163dac2bd18fd74a75c",
+  "git_tag": "v1.2.6",
+  "pypi": [
+    {
+      "file": "oldap_tools-1.2.6-py3-none-any.whl",
+      "sha256": "60d929c1be34da2891f0a406bbf66e1c7af88083c9053d7317fa16d90dc6a16c",
+      "url": "https://files.pythonhosted.org/packages/4e/4d/924106087c0ea1d3890a2102c9cd828e9ea85fa95bbffd834865855a5785/oldap_tools-1.2.6-py3-none-any.whl",
+      "download_verified": true
+    },
+    {
+      "file": "oldap_tools-1.2.6.tar.gz",
+      "sha256": "01bbd98fed0ff0dd6e1065bac126d8ba1358662efadb79c3ea648abdf8a64b5a",
+      "url": "https://files.pythonhosted.org/packages/b9/35/30f9be0d6853fa7d096138ac2d7bf480b967dd922f6a91fac91663c16454/oldap_tools-1.2.6.tar.gz",
+      "download_verified": true
+    }
+  ],
+  "bundle": "/Users/rosenth/Library/Application Support/OLDAP/releases/20261207-tools-1.2.6",
+  "images": {
+    "amd64": {
+      "id": "sha256:7527dc3b4d15e40f90bc9c62f079f0de7246458d68d90c3cad22b09b8032279f",
+      "reference": "lrosenth/oldap-tools:v1.2.6-amd64"
+    },
+    "arm64": {
+      "id": "sha256:0e06716b8177edfbd2ff3073a3e54c27706002ddc2c2f930223719ae12e23a8c",
+      "reference": "lrosenth/oldap-tools:v1.2.6-arm64"
+    }
+  },
+  "container_registry_published": false,
+  "deployed": false,
+  "git_pushed": false,
+  "verification": {
+    "source": "201 tests and seven subtests passed with offline transport and isolated RDFLib/native Jena fixtures.",
+    "installed_wheel": "191 tests and seven subtests passed; the source-only integration module is intentionally unavailable. CLI help and pip check pass.",
+    "images": "Each unmodified AMD64/ARM64 image passed 191 tests and seven subtests offline, CLI help/version/dependency/user checks, and offline two-resource data validation. One source-only integration module skipped.",
+    "platforms": "ARM64 native; AMD64 under emulation on an ARM64 host.",
+    "distribution_inventory": "Wheel/sdist and frozen image sources exclude RTF, credential and environment files.",
+    "lock": "Only oldaplib changed from1.2.8 to1.2.9; third-party lock entries unchanged."
+  },
+  "image_provenance": "The current final Jena workflow rebuilds allowlisted source wheels and pins exact versions. All oldaplib runtime Python files match PyPI1.2.9; its snapshot wheel omits testit.http and differs in dist-info. Tools image wheel pins oldaplib==1.2.9 rather than the public supported range.",
+  "input_sha256": {
+    "pyproject.toml": "5b9505f241525751b870f1a2ec70f6fa311f05c035e54bbb2208ee1f4c1bdd82",
+    "poetry.lock": "baecd8b536a768ceb8d53d142988c0ff9d834c775e8bb91cf43d06cd8edf8a3e",
+    "src/oldap_tools/__init__.py": "bcc40ae7c5fcfd86462b3466d1386f3c0285b697f27a31a65270eb63d450d77c"
+  },
+  "artifact_sha256": {
+    "dist/oldap_tools-1.2.6.tar.gz": "01bbd98fed0ff0dd6e1065bac126d8ba1358662efadb79c3ea648abdf8a64b5a",
+    "dist/oldap_tools-1.2.6-py3-none-any.whl": "60d929c1be34da2891f0a406bbf66e1c7af88083c9053d7317fa16d90dc6a16c",
+    "docker/release.json": "363a180fe9289ba4afb022a64532296fdd501e8abe0140f1534ff4f9e3931da9",
+    "docker/built.json": "97f34b4492699ffcaaed9d0adaa28983bc1ef7a735ec57d9709f20b37bc15512",
+    "docker/accepted.json": "97f34b4492699ffcaaed9d0adaa28983bc1ef7a735ec57d9709f20b37bc15512"
+  }
+}

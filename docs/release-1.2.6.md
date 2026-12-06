@@ -11,3 +11,21 @@ environments are not modified. Build and publication evidence is retained in
 `docs/release-1.2.6-results.json`; images are built locally without registry push
 or deployment. Use the current frozen Jena build workflow, not the legacy Make
 Docker target. Stable/latest registry tags remain unchanged.
+
+## Publication and local image evidence
+
+Both wheel and sdist are published on PyPI; downloaded bytes match the accepted
+artifact hashes. The local Git tag is `v1.2.6`; no Git push was performed.
+Both unmodified standard images passed 191 installed tests and seven subtests
+with networking disabled, plus version, dependency, user and offline batch-data
+validation checks. The source-only integration module is skipped in images;
+its ten cases passed separately in the 201-test source suite. ARM64 is native;
+AMD64 runs under emulation. No registry manifest was published or deployed.
+
+The frozen bundle uses the current `oldap-setup/scripts/jena-images.py` final
+workflow with a tools-only component and unchanged third-party lock constraints.
+It rebuilds allowlisted source wheels, pins exact library versions and records
+source/context hashes; these image-wheel hashes are distinct from the public
+PyPI artifacts. The accepted local image IDs, public artifact URLs and durable
+bundle path are in the [receipt](release-1.2.6-results.json). Local image IDs are
+not published registry digests. Keep deployment and any Docker push separate.

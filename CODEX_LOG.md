@@ -1,3 +1,9 @@
+### Update 2026-12-07 00:48
+- Decisions: Complete tools 1.2.6 PyPI publication and local AMD64/ARM64 build, without Docker push, Git push or deployment.
+- Implementation: Public wheel/sdist download hashes verified. Portable lock changes only oldaplib to1.2.9. Source201 tests+7subtests, installed wheel191+7, and each unmodified image191+7 pass; CLI/dependencies/user and offline batch validation pass. Receipt: docs/release-1.2.6-results.json; immutable inputs and logs retained in its bundle.
+- Open: Docker registry publication and environment activation remain separate actions; local v1.2.6 tag is not pushed.
+- Risks/Assumptions: AMD64 acceptance is emulated; source-only RDFLib/nativeJena cases pass separately. Existing development/service envs untouched. Image wheels are source-matched frozen rebuilds with exact dependency pins, distinct from public distribution bytes.
+
 ### Update 2026-12-07 00:39
 - Decisions: Prepare tools 1.2.6 with oldaplib >=1.2.9,<2.0.0, PyPI publication and local multiarchitecture images as the user requested; no deployment or Docker push.
 - Implementation: Updated package/runtime version and dependency requirement. All 201 source tests and seven subtests pass with isolated RDFLib/native Jena fixtures; package inventories exclude private/RTF files. Release verification uses a separate environment, preserving the existing tools runtime.
