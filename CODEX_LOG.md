@@ -1,3 +1,9 @@
+### Update 2026-12-07 00:39
+- Decisions: Prepare tools 1.2.6 with oldaplib >=1.2.9,<2.0.0, PyPI publication and local multiarchitecture images as the user requested; no deployment or Docker push.
+- Implementation: Updated package/runtime version and dependency requirement. All 201 source tests and seven subtests pass with isolated RDFLib/native Jena fixtures; package inventories exclude private/RTF files. Release verification uses a separate environment, preserving the existing tools runtime.
+- Open: Finish portable lock refresh after library publication, publish/verify exact artifacts and complete local image acceptance.
+- Risks/Assumptions: HTTP import behavior depends on the corresponding API library. Native fixture tests use their pinned retained Fuseki JAR; no configured live service is touched.
+
 ### Update 2026-12-02 17:21
 - Decisions: Publish versioned tools package and images for oldaplib 1.2.8.
 - Implementation: Published Git tag v1.2.5, both PyPI artifacts and verified AMD64/ARM64 images. See docs/release-1.2.5-results.json.
