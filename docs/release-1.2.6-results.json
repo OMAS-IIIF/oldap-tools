@@ -29,9 +29,9 @@
       "reference": "lrosenth/oldap-tools:v1.2.6-arm64"
     }
   },
-  "container_registry_published": false,
+  "container_registry_published": true,
   "deployed": false,
-  "git_pushed": false,
+  "git_pushed": true,
   "verification": {
     "source": "201 tests and seven subtests passed with offline transport and isolated RDFLib/native Jena fixtures.",
     "installed_wheel": "191 tests and seven subtests passed; the source-only integration module is intentionally unavailable. CLI help and pip check pass.",
@@ -52,5 +52,21 @@
     "docker/release.json": "363a180fe9289ba4afb022a64532296fdd501e8abe0140f1534ff4f9e3931da9",
     "docker/built.json": "97f34b4492699ffcaaed9d0adaa28983bc1ef7a735ec57d9709f20b37bc15512",
     "docker/accepted.json": "97f34b4492699ffcaaed9d0adaa28983bc1ef7a735ec57d9709f20b37bc15512"
-  }
+  },
+  "registry_published_at": "2026-12-07T01:00:28.904835+01:00",
+  "registry_publication": {
+    "digest": "sha256:829f750628fee265b3ac5d3211a9ff2c2fc77ff9a891effd254b2d6ea73e4b98",
+    "platform_manifests": [
+      "lrosenth/oldap-tools@sha256:7527dc3b4d15e40f90bc9c62f079f0de7246458d68d90c3cad22b09b8032279f",
+      "lrosenth/oldap-tools@sha256:0e06716b8177edfbd2ff3073a3e54c27706002ddc2c2f930223719ae12e23a8c"
+    ],
+    "reference": "lrosenth/oldap-tools:v1.2.6"
+  },
+  "protected_registry_tags": {
+    "lrosenth/oldap-tools:latest": null,
+    "lrosenth/oldap-tools:v1.2.5": "sha256:85495a48347efba6b1e4f432d036bdd831f716fd864ba61455ad0505ee7a8dc3",
+    "lrosenth/oldap-tools:v1.2.5-amd64": "sha256:7f40d9911d4240c3f9ed9211673fcdba129f4310bf8398a1fb0c193c58c884f2",
+    "lrosenth/oldap-tools:v1.2.5-arm64": "sha256:79195331358a59d88c444ec660db8a9ae32fa70fd9723920bbd49503d197ec79"
+  },
+  "protected_registry_tags_unchanged": true
 }

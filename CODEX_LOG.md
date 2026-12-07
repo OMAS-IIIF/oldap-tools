@@ -1,3 +1,9 @@
+### Update 2026-12-07 01:00
+- Decisions: Publish the accepted 1.2.6 release without rebuilding or deploying.
+- Implementation: Pushed main and the exact source tag; published verified AMD64/ARM64 image IDs and an immutable version index through the frozen Jena workflow. Updated release receipt with registry digests.
+- Open: Environment deployment is separate.
+- Risks/Assumptions: Latest and all previous-release version/platform tags were verified unchanged; existing acceptance limitations remain.
+
 ### Update 2026-12-07 00:48
 - Decisions: Complete tools 1.2.6 PyPI publication and local AMD64/ARM64 build, without Docker push, Git push or deployment.
 - Implementation: Public wheel/sdist download hashes verified. Portable lock changes only oldaplib to1.2.9. Source201 tests+7subtests, installed wheel191+7, and each unmodified image191+7 pass; CLI/dependencies/user and offline batch validation pass. Receipt: docs/release-1.2.6-results.json; immutable inputs and logs retained in its bundle.
