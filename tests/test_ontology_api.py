@@ -6,6 +6,7 @@ from datetime import date
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 from zipfile import ZipFile
@@ -17,6 +18,7 @@ from typer.testing import CliRunner
 from oldap_tools.api_client import ApiError, ApiOperation, OldapApiClient, api_path
 from oldap_tools.cli import app
 from oldap_tools.list_api import plan_list
+from oldap_tools.ontology import _property_kwargs
 from oldap_tools.ontology_api import (
     OntologyApiPlan, _changes, _property_payload, apply_ontology_plan,
     load_ontology_api, plan_ontology_api, prepare_api_ontology, write_api_backup,
@@ -197,6 +199,45 @@ class OntologyApiPlanningTests(unittest.TestCase):
         self.assertNotIn("lucene_connectors", ontology)
         self.assertEqual(ontology["project"]["shortname"], "fasnacht")
         self.assertIn("CreativeCommons", lists)
+
+    def test_fasnacht_optional_material_type_preserves_both_transport_constraints(self):
+        """Unknown object material is absent, not a fake node or a relaxed media type."""
+        source = Path(__file__).resolve().parents[1] / "fasnacht/fasnacht-onto.yaml"
+        with patch("requests.Session.request", side_effect=AssertionError("Unexpected network")):
+            ontology, lists = prepare_api_ontology(source, fulltext_mode="apply")
+        spec = next(prop for prop in ontology["classes"]["fasnacht:ArchiveObject"]["properties"]
+                    if prop["iri"] == "dcterms:type")
+        self.assertEqual((spec["min_count"], spec["max_count"], spec["to_class"]),
+                         (0, 1, "list:ObjectTaxonomy"))
+        payload = _property_payload(spec, "fasnacht", set(lists))
+        self.assertEqual((payload["minCount"], payload["maxCount"], payload["class"]),
+                         (0, 1, "fasnacht:ObjectTaxonomyNode"))
+        direct = _property_kwargs(spec, {
+            "ObjectTaxonomy": SimpleNamespace(node_classIri="fasnacht:ObjectTaxonomyNode")})
+        self.assertEqual((int(direct["minCount"]), int(direct["maxCount"]), str(direct["toClass"])),
+                         (0, 1, "fasnacht:ObjectTaxonomyNode"))
+        media = ontology["classes"]["fasnacht:ArchiveMediaObject"]
+        self.assertIn("shared:MediaObject", media["superclass"])
+        self.assertNotIn("dcterms:type", [prop["iri"] for prop in media["properties"]])
+
+    def test_lower_minimum_plans_only_explicit_zero_then_replays_unchanged(self):
+        """An incremental model relaxation must not disappear through truthiness or omission."""
+        model = copy.deepcopy(MODEL)
+        prop = model["resources"][0]["properties"][0]
+        prop.update(minCount=1, maxCount=1)
+        omitted = document([{"iri": "demo:title"}])
+        self.assertEqual(plan_ontology_api(ReadClient(model), omitted, {}).operations, [])
+        source = document([{"iri": "demo:title", "min_count": 0}])
+        operations = plan_ontology_api(ReadClient(model), source, {}).operations
+        self.assertEqual(operations, [ApiOperation(
+            "POST", "/admin/datamodel/demo/demo%3ABook/demo%3Atitle", {"minCount": 0})])
+        prop["minCount"] = 0
+        self.assertEqual(plan_ontology_api(ReadClient(model), source, {}).operations, [])
+        exported = api_model_to_yaml(PROJECT, model, {})
+        exported_property = next(value for value in exported["ontology"]["classes"]["demo:Book"]["properties"]
+                                 if value["iri"] == "demo:title")
+        self.assertEqual(exported_property["min_count"], 0)
+        self.assertEqual(exported_property["max_count"], 1)
 
     def test_unsupported_node_kind_fails_before_authentication(self):
         with TemporaryDirectory() as folder:

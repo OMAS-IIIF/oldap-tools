@@ -559,7 +559,7 @@ ontology:
           it: Tipo di oggetto usato per classificare un oggetto d'archivio, per esempio
             costume, maschera, documento o accessorio.
         max_count: 1
-        min_count: 1
+        min_count: 0
         name:
           de: Art
           en: Type

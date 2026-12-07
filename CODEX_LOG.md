@@ -1,3 +1,21 @@
+### Update 2026-12-07 23:35
+- Decisions: Release 1.2.7 with published oldaplib1.2.11 and deploy only to Home; retain all unrelated dependency pins.
+- Implementation: Aligned package/runtime/bump versions and lock; documented optional classification and KIMnet rollout requirements in docs/release-1.2.7.md. Existing source/model tests and local pilot remain evidence for behavior.
+- Open: Verify frozen artifacts/images, publish exact version tags, deploy Home and record immutable digests and readback. Production unchanged.
+- Risks/Assumptions: Model changes require the explicit minimal delta and prior snapshot; no scheduled jobs or metadata reconciliation are implicitly activated.
+
+### Update 2026-12-07 17:28
+- Decisions: Apply only the reviewed optional-material minimum to the authorized loopback development model; prepare source/museum references for the separate local pilot.
+- Implementation: Saved complete before/after model snapshots and verified minCount1→0 is the sole semantic change, with maxCount1/ObjectTaxonomy preserved and zero-operation replay. Created Kimnet ExternalSource and Baselland, DISTL and Binningen Organisations through normal API writes with editor/public ACLs; anonymous reads and Agent superclass resolution passed. Private references, exact IRIs and journal are retained in the local preparation review bundle.
+- Open: Parent task owns pilot ArchiveObject/image imports and UI acceptance. Home and production remain untouched.
+- Risks/Assumptions: Organisation mediaStorage values are logical names only; no media directories/files created. No archive resources imported, existing resources overwritten, services restarted or mutations retried.
+
+### Update 2026-12-07 17:22
+- Decisions: Permit unknown ArchiveObject material classification class-wide without inventing a taxonomy node; preserve existing typed data and required media types.
+- Implementation: Changed only the ArchiveObject dcterms:type minimum from one to explicit zero in the canonical Fasnacht model. Added offline checks for real-model direct/API zero serialization, unchanged maximum/target, narrow minimum-only API plan, omission preservation, no-op replay and exported zero. All 58 ontology API tests pass. Documented the narrow loopback-only model update and correct create/update absence semantics.
+- Open: Parent task applies and verifies the reviewed minimum-only delta on the local development system; source edits do not alter an installed model. Home and production remain untouched.
+- Risks/Assumptions: Optionality applies to internal and external ArchiveObjects. Raising the minimum again after unclassified imports requires data reconciliation. No API/database/service calls, package release, commit or push performed here.
+
 ### Update 2026-12-07 01:21
 - Decisions: Distinguish installed Home tools selection from production on-demand availability.
 - Implementation: Recorded exact 1.2.6 digest on both targets. Home final plan is unchanged; production image is pulled and its tools/library versions plus native CLI help passed offline.

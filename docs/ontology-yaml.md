@@ -161,6 +161,45 @@ Common property keys:
 
 Use `to_class: list:<ListId>` to point to the node class generated for a hierarchical list.
 
+### Optional archive material classification
+
+The Fasnacht model permits an absent `ArchiveObject/dcterms:type` with explicit
+`min_count: 0`, while retaining `max_count: 1` and `to_class: list:ObjectTaxonomy`.
+This is class-wide, for internal and external archive objects. Known classifications
+remain unchanged; no placeholder taxonomy node is necessary. The inherited DCMI
+media type of `ArchiveMediaObject` remains required and is not changed by this rule.
+
+An incremental update must include zero explicitly: omitting `min_count` preserves
+an installed minimum. A narrow update document for an existing Fasnacht model is:
+
+```yaml
+ontology:
+  project:
+    shortname: fasnacht
+  classes:
+    fasnacht:ArchiveObject:
+      properties:
+        - iri: dcterms:type
+          min_count: 0
+```
+
+For local development, save this fragment outside the repository and use explicit
+`--api http://127.0.0.1:8000`, `ontology load --transport api --inf FILE --dry-run`
+with the local operator identity. The expected sole mutation is
+`POST /admin/datamodel/fasnacht/fasnacht%3AArchiveObject/dcterms%3Atype`
+with `{"minCount": 0}`; keep all other constraints and properties unchanged.
+After reviewing that plan, apply the same input without `--dry-run`, with a new
+`--backup-out` path, then verify a fresh model read and an empty replay plan.
+Do not apply the complete project model merely to make this one change.
+The source change and offline tests alone do not update any installed database.
+
+Instance creation must omit an unknown `dcterms:type`; do not use `null` or an
+empty string as a made-up value. For an existing instance, an omitted update key
+preserves its value, while explicit `null` requests deletion under the model's
+current cardinality rules. Keep authorization and publication checks unchanged.
+Lowering the minimum requires no rewrite of existing instance data. Returning to
+minimum one after creating unclassified objects requires prior reconciliation.
+
 ## Lucene Connectors
 
 Lucene connectors are optional and are skipped unless `ontology load` is called with `--connectors create` or `--connectors replace`. Both transports support these modes.

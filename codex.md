@@ -1,5 +1,9 @@
 # oldap-tools Project Context
 
+- Current release preparation: 1.2.7, oldaplib >=1.2.11,<2.0.0 (locked1.2.11); see docs/release-1.2.7.md. Home-only rollout; Production remains unchanged.
+
+- Local KIMnet preparation (2026-12-07): `fasnacht/fasnacht-onto.yaml` now makes ArchiveObject material classification (`dcterms:type`) optional with explicit minimum zero, preserving maximum one and ObjectTaxonomy binding. This applies to all ArchiveObjects; required media types remain unchanged. The exact minimum-only update is applied and read back on loopback development API; replay is empty. Local Kimnet source and three pilot museum Organisations are created with public read access; private receipts live in `~/Library/Application Support/OLDAP/reviews/20261207-kimnet-local-preparation/`. Omission/update semantics are documented in `docs/ontology-yaml.md`; Home/production remain untouched and require later review.
+
 - Tools 1.2.6 requires oldaplib >=1.2.9,<2.0.0; the lock selects 1.2.9. This is a dependency-alignment patch without YAML/CLI behavior changes. HTTP imports use the matching library in the API server. Package/Git publication and accepted AMD64/ARM64 registry images are tracked in [release notes](docs/release-1.2.6.md); Home selects the exact image for on-demand tools. Production has pulled and verified it for explicit pinned invocation; no persistent service or production tools selector was installed.
 
 - Coordinated superproperty release published (2026-11-19): library 1.2.2 and tools 1.2.2 on PyPI; API 1.2.3/tools 1.2.2 AMD64+ARM64 images verified. Python subPropertyOf reads are sets; matching consumers required. 125 installed regressions per architecture and packaged Jena acceptance pass. No deployment or latest changes. Evidence: docs/release-1.2.2.md and receipt.
