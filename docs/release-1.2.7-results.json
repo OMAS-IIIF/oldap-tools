@@ -167,6 +167,32 @@
       "schedules_enabled": false,
       "kimnet_writes_ready": false
     },
-    "evidence_bundle": "/Users/rosenth/Library/Application Support/OLDAP/releases/20261207-home-kimnet-0.1.21"
+    "evidence_bundle": "/Users/rosenth/Library/Application Support/OLDAP/releases/20261207-home-kimnet-0.1.21",
+    "production": {
+      "status": "deployment-and-minimum-model-update-verified",
+      "verified_at": "2026-12-07T23:36:00.091207+00:00",
+      "workspace_receipt": "../oldap-setup/docs/production-kimnet-deployment-20261208.json",
+      "java_jena": "1.2.9 unchanged",
+      "model": {
+        "minCount": 0,
+        "maxCount": 1,
+        "taxonomy_preserved": true,
+        "replay_operations": 0,
+        "only_semantic_change": "ArchiveObject dcterms:type minCount 1 -> 0"
+      },
+      "metadata_reconciliation": "Separate follow-on operation; not included in this deployment receipt.",
+      "timer_at_deployment_handoff": "stopped; enabled state and unit files preserved",
+      "tools": "1.2.7",
+      "library": "1.2.11",
+      "image": "lrosenth/oldap-tools@sha256:eb7e00e554862d60e53399a170477a2b219a3885b5cd0ce2710d8327fe28a394",
+      "runtime": "on-demand; no persistent tools service or installed tools selector",
+      "backup_zip": {
+        "path": "/opt/oldap/compose/kimnet-release-20261208-021/model-before.zip",
+        "sha256": "4d98fa3ff2b7d25bd36d52b6aa2a35e6283032c56cbedebd9027c27f370a5b43",
+        "zip_integrity_valid": true,
+        "before_after_snapshots": "/opt/oldap/compose/kimnet-release-20261208-021/model-{before,after}.json",
+        "rollback_caution": "Raising minCount back to one requires checking/reconciling any subsequently created or updated unclassified objects; no automatic full-model restore."
+      }
+    }
   }
 }

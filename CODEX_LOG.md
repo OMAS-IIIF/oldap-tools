@@ -1,3 +1,9 @@
+### Update 2026-12-08 00:41
+- Decisions: Record the authorized Production promotion of the already accepted release without changing package versions or release artifacts.
+- Implementation: Recorded the accepted 1.2.7/lib1.2.11 image as pulled and verified for Production on-demand use. The API loader applied only ArchiveObject/dcterms:type minCount1->0 with ZIP backup, full semantic readback and zero-operation replay; maximum one and taxonomy remain unchanged. Coordinated evidence: ../oldap-setup/docs/production-kimnet-deployment-20261208.json.
+- Open: Metadata reconciliation and timer resumption are separate follow-on work, not claimed by this deployment receipt.
+- Risks/Assumptions: Java service 1.2.9 remains unchanged. The KIMnet timer was stopped at handoff; raising the model minimum later requires checking unclassified objects. Documentation-only update.
+
 ### Update 2026-12-07 23:49
 - Decisions: Publish 1.2.7 and activate only Home with oldaplib 1.2.11; leave Production, scheduled imports and existing metadata unchanged.
 - Implementation: Source/tag pushed; exact tested images published and Home image selectors verified. API/library 1.2.11, tools 1.2.7, harvester 0.1.21 and frontend 0.1.62 are installed. Minimal model minCount 0 backed up and read back with maxCount 1/taxonomy preserved and zero-operation replay. Home KIMnet private image and runner updated under existing locks with durable recovery evidence; writes_ready remains false. Public browser and final no-change deployment plan passed. See docs/release-1.2.7-results.json.
