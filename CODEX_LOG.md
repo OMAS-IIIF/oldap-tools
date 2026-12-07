@@ -1,3 +1,9 @@
+### Update 2026-12-07 23:49
+- Decisions: Publish 1.2.7 and activate only Home with oldaplib 1.2.11; leave Production, scheduled imports and existing metadata unchanged.
+- Implementation: Source/tag pushed; exact tested images published and Home image selectors verified. API/library 1.2.11, tools 1.2.7, harvester 0.1.21 and frontend 0.1.62 are installed. Minimal model minCount 0 backed up and read back with maxCount 1/taxonomy preserved and zero-operation replay. Home KIMnet private image and runner updated under existing locks with durable recovery evidence; writes_ready remains false. Public browser and final no-change deployment plan passed. See docs/release-1.2.7-results.json.
+- Open: User acceptance on Home before any Production rollout; no full import or reconciliation is part of this release.
+- Risks/Assumptions: Existing Java 1.2.9 and Redis were not replaced. External source changes remain report-only; HDA remains excluded. Rollback paths are preserved privately on Home.
+
 ### Update 2026-12-07 23:35
 - Decisions: Release 1.2.7 with published oldaplib1.2.11 and deploy only to Home; retain all unrelated dependency pins.
 - Implementation: Aligned package/runtime/bump versions and lock; documented optional classification and KIMnet rollout requirements in docs/release-1.2.7.md. Existing source/model tests and local pilot remain evidence for behavior.
