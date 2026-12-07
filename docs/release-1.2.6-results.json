@@ -30,7 +30,7 @@
     }
   },
   "container_registry_published": true,
-  "deployed": false,
+  "deployed": true,
   "git_pushed": true,
   "verification": {
     "source": "201 tests and seven subtests passed with offline transport and isolated RDFLib/native Jena fixtures.",
@@ -68,5 +68,27 @@
     "lrosenth/oldap-tools:v1.2.5-amd64": "sha256:7f40d9911d4240c3f9ed9211673fcdba129f4310bf8398a1fb0c193c58c884f2",
     "lrosenth/oldap-tools:v1.2.5-arm64": "sha256:79195331358a59d88c444ec660db8a9ae32fa70fd9723920bbd49503d197ec79"
   },
-  "protected_registry_tags_unchanged": true
+  "protected_registry_tags_unchanged": true,
+  "deployment_scope": "Home on-demand tools selection installed. Production image pulled and verified for explicit on-demand invocation; no persistent service or production tools selector installed.",
+  "deployments": {
+    "home": {
+      "status": "installed-on-demand-selection",
+      "verified_date": "2026-12-07",
+      "image": "lrosenth/oldap-tools@sha256:829f750628fee265b3ac5d3211a9ff2c2fc77ff9a891effd254b2d6ea73e4b98",
+      "tools_version": "1.2.6",
+      "library_version": "1.2.9",
+      "evidence": "/Users/rosenth/Library/Application Support/OLDAP/releases/20261207-home-stack/deployment-receipt.json",
+      "verification": "Final plan reports installed tools selection with configuration_change=false."
+    },
+    "production": {
+      "status": "pulled-and-verified-on-demand-only",
+      "verified_date": "2026-12-07",
+      "image": "lrosenth/oldap-tools@sha256:829f750628fee265b3ac5d3211a9ff2c2fc77ff9a891effd254b2d6ea73e4b98",
+      "tools_version": "1.2.6",
+      "library_version": "1.2.9",
+      "evidence": "/Users/rosenth/Library/Application Support/OLDAP/releases/20261207-production-stack/deployment-receipt.json",
+      "verification": "Exact accepted image pulled; tools1.2.6/lib1.2.9 and native CLI --help verified offline. No persistent tools service or installed tools selector exists. Invoke on demand with pinned digest.",
+      "persistent_service_installed": false
+    }
+  }
 }

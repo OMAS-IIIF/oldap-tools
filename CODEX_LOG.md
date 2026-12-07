@@ -1,3 +1,9 @@
+### Update 2026-12-07 01:21
+- Decisions: Distinguish installed Home tools selection from production on-demand availability.
+- Implementation: Recorded exact 1.2.6 digest on both targets. Home final plan is unchanged; production image is pulled and its tools/library versions plus native CLI help passed offline.
+- Open: Production tools remain explicitly invoked by digest; no persistent service or tools selector was installed.
+- Risks/Assumptions: Availability checks are not an import/export execution; no live data mutation was used to verify tools.
+
 ### Update 2026-12-07 01:00
 - Decisions: Publish the accepted 1.2.6 release without rebuilding or deploying.
 - Implementation: Pushed main and the exact source tag; published verified AMD64/ARM64 image IDs and an immutable version index through the frozen Jena workflow. Updated release receipt with registry digests.
