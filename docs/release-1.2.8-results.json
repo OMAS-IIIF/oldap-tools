@@ -1,0 +1,37 @@
+{
+  "name": "oldap-tools",
+  "version": "1.2.8",
+  "source_commit": "52ea720b5a1ced6c57fa12750fbdd90e9a8f0e31",
+  "tag": "v1.2.8",
+  "oldaplib": "1.2.14",
+  "oldaplib_source_commit": "1b86e8ebd77e77a4b4ac3658ae5b0c5eb51d241a",
+  "snapshot_fingerprint": "b5233ed729d7a111510570abf2d47c466bae343078b1fad16a008606356ffb55",
+  "bundle": "/Users/rosenth/Library/Application Support/OLDAP/releases/20261211-tools-1.2.8-final",
+  "verification": {
+    "poetry_lock": "Only oldaplib version, artifact hashes and the content hash changed.",
+    "installed_tests": {
+      "arm64": "193 passed, 1 skipped, 12 warnings, 7 subtests passed in 1.75s",
+      "amd64": "193 passed, 1 skipped, 12 warnings, 7 subtests passed in 28.98s"
+    },
+    "third_party_parity": "Matches previous accepted image on both platforms.",
+    "platforms": [
+      "linux/amd64",
+      "linux/arm64"
+    ],
+    "pypi_artifacts": "Published hashes match the Poetry-built wheel and sdist."
+  },
+  "registry": {
+    "digest": "sha256:27c5f5c5b5a07a9342fc44c9173d781c0ac2f70146503e8716b53e9cb8ad86e7",
+    "platform_manifests": [
+      "lrosenth/oldap-tools@sha256:9d6ec2bde37f606de897e19403a391dbffdda120a73abb858319989aa913f48d",
+      "lrosenth/oldap-tools@sha256:cad0a2d00234bfe71e4c121d07cecc5d102f3f1eb35ab46bea15c323343fa52f"
+    ],
+    "reference": "lrosenth/oldap-tools:v1.2.8"
+  },
+  "latest_tags_unchanged": true,
+  "scope": "Artifact publication. Deployment is tracked separately in oldap-setup.",
+  "pypi_sha256": {
+    "oldap_tools-1.2.8-py3-none-any.whl": "cc4c6d6da2df2e8289d6005496a30685459b0ed36f3c79492d4ad424bb76a862",
+    "oldap_tools-1.2.8.tar.gz": "b38f23adea53240aa1bce2ed7ef66690864668e3f07107b30a53b63b4624c9dd"
+  }
+}

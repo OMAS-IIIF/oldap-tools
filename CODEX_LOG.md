@@ -1,3 +1,9 @@
+### Update 2026-12-11 00:18
+- Decisions: Publish the exact accepted image IDs under versioned tags.
+- Implementation: Verified installation, third-party version parity and offline tests on AMD64 and ARM64. Recorded immutable digests and acceptance in docs/release-1.2.8-results.json.
+- Open: Environment activation is tracked in oldap-setup.
+- Risks/Assumptions: Stable registry aliases remain unchanged.
+
 ### Update 2026-12-11 00:11
 - Decisions: Align the packaged CLI runtime with the coordinated OLDAP release while retaining its existing command behavior.
 - Implementation: Prepare oldap-tools 1.2.8 with oldaplib >=1.2.14,<2.0.0 and refresh its library lock.
