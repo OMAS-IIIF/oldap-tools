@@ -1,6 +1,8 @@
 # oldap-tools Project Context
 
-- Current published release: 1.2.7, oldaplib >=1.2.11,<2.0.0 (locked 1.2.11); see docs/release-1.2.7.md. Home activation and Production on-demand availability are verified. Both minimum-only model updates passed backup/readback/zero replay; Production has no persistent tools service. Metadata reconciliation remains separate; see `../oldap-setup/docs/production-kimnet-deployment-20261208.json`.
+- Coordinated 1.2.8 release with oldaplib 1.2.14. See [oldap-tools 1.2.8](docs/release-1.2.8.md).
+
+- Earlier published release: 1.2.7, oldaplib >=1.2.11,<2.0.0 (locked 1.2.11); see docs/release-1.2.7.md. Home activation and Production on-demand availability are verified. Both minimum-only model updates passed backup/readback/zero replay; Production has no persistent tools service. Metadata reconciliation remains separate; see `../oldap-setup/docs/production-kimnet-deployment-20261208.json`.
 
 - Local KIMnet preparation (2026-12-07): `fasnacht/fasnacht-onto.yaml` now makes ArchiveObject material classification (`dcterms:type`) optional with explicit minimum zero, preserving maximum one and ObjectTaxonomy binding. This applies to all ArchiveObjects; required media types remain unchanged. The exact minimum-only update is applied and read back on loopback development API; replay is empty. Local Kimnet source and three pilot museum Organisations are created with public read access; private receipts live in `~/Library/Application Support/OLDAP/reviews/20261207-kimnet-local-preparation/`. Omission/update semantics are documented in `docs/ontology-yaml.md`; the same minimum-only change is verified on Home and Production.
 

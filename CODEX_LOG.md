@@ -1,3 +1,9 @@
+### Update 2026-12-11 00:11
+- Decisions: Align the packaged CLI runtime with the coordinated OLDAP release while retaining its existing command behavior.
+- Implementation: Prepare oldap-tools 1.2.8 with oldaplib >=1.2.14,<2.0.0 and refresh its library lock.
+- Open: Package and image verification, publication and environment activation.
+- Risks/Assumptions: Keep the previous release available for rollback.
+
 ### Update 2026-12-08 00:41
 - Decisions: Record the authorized Production promotion of the already accepted release without changing package versions or release artifacts.
 - Implementation: Recorded the accepted 1.2.7/lib1.2.11 image as pulled and verified for Production on-demand use. The API loader applied only ArchiveObject/dcterms:type minCount1->0 with ZIP backup, full semantic readback and zero-operation replay; maximum one and taxonomy remain unchanged. Coordinated evidence: ../oldap-setup/docs/production-kimnet-deployment-20261208.json.
