@@ -599,6 +599,47 @@ ontology:
           it: Fonte esterna
         order: 8.0
         to_class: fasnacht:ExternalSource
+      - iri: fasnacht:sourceCollection
+        datatype: xsd:string
+        description:
+          de: Bezeichnung der Sammlung im externen Katalog.
+          en: Collection name in the external catalogue.
+          fr: Nom de la collection dans le catalogue externe.
+          it: Nome della collezione nel catalogo esterno.
+        max_count: 1
+        name:
+          de: Sammlung
+          en: Collection
+          fr: Collection
+          it: Collezione
+        order: 9.0
+      - iri: fasnacht:sourceInventoryNumber
+        datatype: xsd:string
+        description:
+          de: Inventarnummer des Objekts im externen Katalog.
+          en: Inventory number of the object in the external catalogue.
+          fr: Numéro d’inventaire de l’objet dans le catalogue externe.
+          it: Numero d’inventario dell’oggetto nel catalogo esterno.
+        max_count: 1
+        name:
+          de: Inventarnummer
+          en: Inventory number
+          fr: Numéro d’inventaire
+          it: Numero d’inventario
+        order: 11.0
+      - iri: fasnacht:sourceSubcollection
+        datatype: xsd:string
+        description:
+          de: Bezeichnung einer Teilsammlung im externen Katalog.
+          en: Name of a subcollection in the external catalogue.
+          fr: Nom d’une sous-collection dans le catalogue externe.
+          it: Nome di una sottocollezione nel catalogo esterno.
+        name:
+          de: Teilsammlung
+          en: Subcollection
+          fr: Sous-collection
+          it: Sottocollezione
+        order: 10.0
       - iri: fasnacht:usedAt
         description:
           de: Datum oder Zeitraum, in dem das Archivobjekt in der Fasnachtspraxis

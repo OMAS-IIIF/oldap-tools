@@ -1,3 +1,9 @@
+### Update 2026-12-17 23:53
+- Decisions: Preserve external holdings metadata separately from the import key and local archive hierarchy.
+- Implementation: Added optional string fields for collection, repeatable subcollections and inventory number to the Fasnacht ArchiveObject YAML. Documented the contract and tested both transport mappings. All 131 offline tests passed.
+- Open: Existing installations need a targeted three-property model update before the new writer can supply these fields. Existing records need separate enrichment.
+- Risks/Assumptions: Collection labels are scoped to each custodian. No service or installed model was changed by the offline tests.
+
 ### Update 2026-12-11 00:18
 - Decisions: Publish the exact accepted image IDs under versioned tags.
 - Implementation: Verified installation, third-party version parity and offline tests on AMD64 and ARM64. Recorded immutable digests and acceptance in docs/release-1.2.8-results.json.

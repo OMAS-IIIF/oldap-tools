@@ -161,6 +161,20 @@ Common property keys:
 
 Use `to_class: list:<ListId>` to point to the node class generated for a hierarchical list.
 
+### External archive holdings
+
+The Fasnacht model accepts three optional `xsd:string` properties on
+`fasnacht:ArchiveObject`. The external catalogue supplies one `fasnacht:sourceCollection`,
+any number of `fasnacht:sourceSubcollection` labels and one
+`fasnacht:sourceInventoryNumber` per object. Preserve leading zeros in inventory
+numbers and keep the import identity in `schema:identifier`. Scope collection
+labels to the custodian and subcollection labels to their collection. These
+labels do not assign objects to local archive units.
+
+For existing installations, plan only these three property additions from
+`fasnacht/fasnacht-onto.yaml` before enabling a writer that supplies them.
+Existing objects remain valid and require separate enrichment.
+
 ### Optional archive material classification
 
 The Fasnacht model permits an absent `ArchiveObject/dcterms:type` with explicit

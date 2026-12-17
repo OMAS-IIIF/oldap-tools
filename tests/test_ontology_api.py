@@ -200,6 +200,26 @@ class OntologyApiPlanningTests(unittest.TestCase):
         self.assertEqual(ontology["project"]["shortname"], "fasnacht")
         self.assertIn("CreativeCommons", lists)
 
+    def test_fasnacht_source_metadata_preserves_cardinality_in_both_transports(self):
+        """External inventory numbers are strings and subcollections may repeat."""
+        source = Path(__file__).resolve().parents[1] / "fasnacht/fasnacht-onto.yaml"
+        with patch("requests.Session.request", side_effect=AssertionError("Unexpected network")):
+            ontology, lists = prepare_api_ontology(source, fulltext_mode="apply")
+        props = {p["iri"]: p for p in ontology["classes"]["fasnacht:ArchiveObject"]["properties"]}
+        for name in ("sourceCollection", "sourceSubcollection", "sourceInventoryNumber"):
+            with self.subTest(name=name):
+                spec = props[f"fasnacht:{name}"]
+                payload = _property_payload(spec, "fasnacht", set(lists))
+                direct = _property_kwargs(spec, {})
+                self.assertEqual(payload["datatype"], "xsd:string")
+                self.assertEqual(direct["datatype"].value, "xsd:string")
+                for fields in (payload, direct):
+                    self.assertEqual(int(fields.get("minCount", 0)), 0)
+                    if name == "sourceSubcollection":
+                        self.assertNotIn("maxCount", fields)
+                    else:
+                        self.assertEqual(int(fields["maxCount"]), 1)
+
     def test_fasnacht_optional_material_type_preserves_both_transport_constraints(self):
         """Unknown object material is absent, not a fake node or a relaxed media type."""
         source = Path(__file__).resolve().parents[1] / "fasnacht/fasnacht-onto.yaml"
